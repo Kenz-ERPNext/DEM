@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- The DEM frontend shell. The React build (dem-react, built into dem/public/app)
+     mounts on #root and reads window.csrf_token and window.boot. -->
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Kenz DEM</title>
+	<link rel="icon" href="/assets/dem/images/kenz-dem-favicon.png">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+	{% if build_version %}
+	<link rel="stylesheet" href="/assets/dem/app/dem.css?v={{ build_version }}">
+	{% endif %}
+</head>
+<body>
+	<div id="root">
+		{% if not build_version %}
+		<p style="font-family: sans-serif; padding: 24px;">
+			The DEM frontend is not built yet. Run <code>yarn build</code> in <code>dem-react</code>.
+			<a href="/app/dem">ERPNext</a>
+		</p>
+		{% endif %}
+	</div>
+	<script>
+		window.csrf_token = {{ csrf_token | tojson }};
+		window.boot = {{ boot | tojson }};
+	</script>
+	{% if build_version %}
+	<script type="module" src="/assets/dem/app/dem.js?v={{ build_version }}"></script>
+	{% endif %}
+</body>
+</html>

@@ -11,22 +11,22 @@ app_license = "mit"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "dem",
-# 		"logo": "/assets/dem/logo.png",
-# 		"title": "DEM",
-# 		"route": "/dem",
-# 		"has_permission": "dem.api.permission.has_app_permission"
-# 	}
-# ]
+add_to_apps_screen = [
+	{
+		"name": "dem",
+		"logo": "/assets/dem/images/kenz-dem-mark.svg",
+		"title": "Kenz DEM",
+		"route": "/app/dem",
+		"has_permission": "dem.api.has_app_permission",
+	}
+]
 
 # Includes in <head>
 # ------------------
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/dem/css/dem.css"
-# app_include_js = "/assets/dem/js/dem.js"
+app_include_js = "/assets/dem/js/dem_common.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/dem/css/dem.css"
@@ -242,3 +242,16 @@ app_license = "mit"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+
+# Scheduled Tasks
+# ---------------
+scheduler_events = {
+	"daily": [
+		"dem.reminders.run_daily",
+	],
+}
+
+# DEM frontend (React): every /dem/... path loads dem/www/dem.html, React handles the route.
+website_route_rules = [
+	{"from_route": "/dem/<path:app_path>", "to_route": "dem"},
+]

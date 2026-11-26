@@ -3,14 +3,6 @@
 
 frappe.ui.form.on("DEM Vehicle", {
 	refresh(frm) {
-        frm.set_query("dem_branch", function () {
-            return {
-                filters: {
-                    dem_company: frm.doc.dem_company
-                }
-            };
-        });
-
+		dem.setup_expiry_form(frm, "expiry_date");
 	},
 });
- 

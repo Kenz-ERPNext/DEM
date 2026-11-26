@@ -1,0 +1,112 @@
+/* The app shell: main column, top bar, cards and filters (responsive). */
+
+/* main column */
+.dem-main {
+	position: relative;
+	z-index: 1;
+	min-width: 0;
+	display: grid;
+	gap: 18px;
+	align-content: start;
+	max-width: 1480px;
+	width: 100%;
+	margin: 0 auto;
+}
+.dem-topbar {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	flex-wrap: wrap;
+}
+.dem-topbar .hello {
+	flex: 1 1 220px;
+	min-width: 0;
+}
+.dem-topbar h1 {
+	margin: 0;
+	font-family: var(--dem-display, inherit);
+	font-size: 24px;
+	line-height: 1.2;
+}
+.dem-topbar p {
+	margin: 2px 0 0;
+	color: var(--dem-muted);
+}
+.dem-topbar .search {
+	flex: 1 1 260px;
+	max-width: 380px;
+}
+.dem-pill-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	height: 42px;
+	padding: 0 12px;
+	border: 1px solid var(--dem-glass-border);
+	border-radius: 14px;
+	background: var(--dem-glass-bg);
+	color: var(--dem-text);
+	cursor: pointer;
+	-webkit-backdrop-filter: blur(var(--dem-blur));
+	backdrop-filter: blur(var(--dem-blur));
+}
+
+/* cards */
+.dem-card {
+	padding: 20px;
+	min-width: 0;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+.dem-card-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 16px;
+}
+.dem-card-head h2 {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 600;
+	font-family: var(--dem-display, inherit);
+}
+
+/* filters */
+.dem-filters {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+.dem-chip {
+	padding: 7px 14px;
+	border: 1px solid var(--dem-glass-border);
+	border-radius: 999px;
+	background: var(--dem-glass-bg);
+	color: var(--dem-muted);
+	font-weight: 600;
+	cursor: pointer;
+	transition: all var(--dem-fast);
+}
+.dem-chip[aria-pressed="true"] {
+	background: var(--dem-primary);
+	border-color: var(--dem-primary);
+	color: var(--dem-on-primary);
+}
+
+@media (max-width: 760px) {
+	.dem-shell {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 12px 12px 92px;
+	}
+	.dem-topbar .search {
+		max-width: none;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.dem-orb {
+		animation: none;
+	}
+}

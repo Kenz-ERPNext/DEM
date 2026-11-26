@@ -2,28 +2,42 @@
  "actions": [],
  "allow_rename": 1,
  "autoname": "field:vehicle_number",
- "creation": "2026-01-07 12:44:21.542976",
+ "creation": "2026-11-25 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
   "vehicle_number",
   "make",
-  "column_break_dzeo",
+  "cb1",
   "model",
-  "section_break_ueyt",
+  "sb_entity",
+  "dem_entity",
+  "cb2",
   "dem_company",
-  "column_break_trqe",
-  "dem_branch"
+  "sb_exp",
+  "expiry_date",
+  "attachment",
+  "sb_status",
+  "days_left",
+  "cb_s",
+  "status"
  ],
  "fields": [
   {
    "fieldname": "vehicle_number",
    "fieldtype": "Data",
+   "in_list_view": 1,
    "label": "Vehicle Number",
+   "reqd": 1,
    "unique": 1
   },
   {
-   "fieldname": "column_break_dzeo",
+   "fieldname": "make",
+   "fieldtype": "Data",
+   "label": "Make"
+  },
+  {
+   "fieldname": "cb1",
    "fieldtype": "Column Break"
   },
   {
@@ -32,35 +46,77 @@
    "label": "Model"
   },
   {
-   "fieldname": "make",
-   "fieldtype": "Data",
-   "label": "Make"
+   "fieldname": "sb_entity",
+   "fieldtype": "Section Break",
+   "label": "Entity"
   },
   {
-   "fieldname": "section_break_ueyt",
-   "fieldtype": "Section Break"
-  },
-  {
-   "fieldname": "dem_company",
+   "fieldname": "dem_entity",
    "fieldtype": "Link",
-   "label": "Company",
-   "options": "DEM Company"
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Entity",
+   "options": "DEM Entity",
+   "reqd": 1
   },
   {
-   "fieldname": "column_break_trqe",
+   "fieldname": "cb2",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "dem_branch",
+   "fetch_from": "dem_entity.dem_company",
+   "fieldname": "dem_company",
    "fieldtype": "Link",
-   "label": "Branch",
-   "options": "DEM Branch"
+   "label": "Company",
+   "options": "DEM Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sb_exp",
+   "fieldtype": "Section Break",
+   "label": "Registration / Insurance"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Registration / Insurance Expiry"
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting File"
+  },
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "days_left",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Days Left",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "\nValid\nExpiring Soon\nExpired\nNo Expiry",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-09 12:51:00.651405",
+ "modified": "2026-11-25 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "DEM",
  "name": "DEM Vehicle",
@@ -78,11 +134,56 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Admin"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Accounts User"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Task Staff"
   }
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1
 }

@@ -1,14 +1,15 @@
-frappe.pages['dem-page'].on_page_load = function (wrapper) {
-    const page = frappe.ui.make_app_page({
-        parent: wrapper,
-        title: 'Document Expiry Management',
-        single_column: true
-    });
+frappe.pages["dem-page"].on_page_load = function (wrapper) {
+	const page = frappe.ui.make_app_page({
+		parent: wrapper,
+		title: "Document Expiry Management",
+		single_column: true,
+	});
 
-    /* ================= ADD STYLES ================= */
-    $('<style>')
-        .prop('type', 'text/css')
-        .html(`
+	/* ================= ADD STYLES ================= */
+	$("<style>")
+		.prop("type", "text/css")
+		.html(
+			`
             .dem-wrapper {
                 display: flex;
                 min-height: 85vh;
@@ -100,25 +101,34 @@ frappe.pages['dem-page'].on_page_load = function (wrapper) {
                 color: #777;
                 margin-top: 3px;
             }
-        `)
-        .appendTo('head');
+        `,
+		)
+		.appendTo("head");
 
-    /* ================= PAGE HTML ================= */
-    $(`
+	/* ================= PAGE HTML ================= */
+	$(`
         <div class="dem-wrapper">
             <div class="dem-sidebar">
                 <div class="dem-menu-title">Navigation</div>
 
                 <div class="dem-menu-item" data-route="company-branch-tree">
-                    <i class="fa fa-sitemap"></i> Company Hierarchy
+                    <i class="fa fa-sitemap"></i> Hierarchy
+                </div>
+
+                <div class="dem-menu-item" data-doctype="DEM Client">
+                    <i class="fa fa-briefcase"></i> Client
                 </div>
 
                 <div class="dem-menu-item" data-doctype="DEM Company">
                     <i class="fa fa-building"></i> Company
                 </div>
 
-                <div class="dem-menu-item" data-doctype="DEM Branch">
-                    <i class="fa fa-code-fork"></i> Branch
+                <div class="dem-menu-item" data-doctype="DEM Entity">
+                    <i class="fa fa-code-fork"></i> Entity
+                </div>
+
+                <div class="dem-menu-item" data-doctype="DEM Official Documents">
+                    <i class="fa fa-file-text"></i> Official Documents
                 </div>
 
                 <div class="dem-menu-item" data-doctype="DEM Employee">
@@ -129,8 +139,12 @@ frappe.pages['dem-page'].on_page_load = function (wrapper) {
                     <i class="fa fa-car"></i> Vehicle
                 </div>
 
-                <div class="dem-menu-item" data-doctype="DEM Official Documents">
-                    <i class="fa fa-file-text"></i> Official Documents
+                <div class="dem-menu-item" data-doctype="DEM Document Type">
+                    <i class="fa fa-list"></i> Document Type
+                </div>
+
+                <div class="dem-menu-item" data-doctype="DEM Profession">
+                    <i class="fa fa-id-badge"></i> Profession
                 </div>
             </div>
 
@@ -140,33 +154,34 @@ frappe.pages['dem-page'].on_page_load = function (wrapper) {
         </div>
     `).appendTo(page.body);
 
-    /* ================= NAVIGATION ================= */
-    $('.dem-menu-item').on('click', function () {
-        const route = $(this).data('route');
-        const doctype = $(this).data('doctype');
+	/* ================= NAVIGATION ================= */
+	$(".dem-menu-item").on("click", function () {
+		const route = $(this).data("route");
+		const doctype = $(this).data("doctype");
 
-        if (route) {
-            frappe.set_route(route);
-        } else {
-            frappe.set_route('List', doctype);
-        }
-    });
+		if (route) {
+			frappe.set_route(route);
+		} else {
+			frappe.set_route("List", doctype);
+		}
+	});
 
-    /* ================= COUNTS ================= */
-    const doctypes = [
-        { label: 'Companies', doctype: 'DEM Company', icon: 'fa-building' },
-        { label: 'Branches', doctype: 'DEM Branch', icon: 'fa-code-fork' },
-        { label: 'Employees', doctype: 'DEM Employee', icon: 'fa-users' },
-        { label: 'Vehicles', doctype: 'DEM Vehicle', icon: 'fa-car' },
-        { label: 'Official Documents', doctype: 'DEM Official Documents', icon: 'fa-file-text' }
-    ];
+	/* ================= COUNTS ================= */
+	const doctypes = [
+		{ label: "Clients", doctype: "DEM Client", icon: "fa-briefcase" },
+		{ label: "Companies", doctype: "DEM Company", icon: "fa-building" },
+		{ label: "Entities", doctype: "DEM Entity", icon: "fa-code-fork" },
+		{ label: "Official Documents", doctype: "DEM Official Documents", icon: "fa-file-text" },
+		{ label: "Employees", doctype: "DEM Employee", icon: "fa-users" },
+		{ label: "Vehicles", doctype: "DEM Vehicle", icon: "fa-car" },
+	];
 
-    doctypes.forEach(d => {
-        frappe.call({
-            method: 'frappe.client.get_count',
-            args: { doctype: d.doctype },
-            callback: function (r) {
-                $('#dem-cards').append(`
+	doctypes.forEach((d) => {
+		frappe.call({
+			method: "frappe.client.get_count",
+			args: { doctype: d.doctype },
+			callback: function (r) {
+				$("#dem-cards").append(`
                     <div class="dem-card">
                         <div class="dem-card-icon">
                             <i class="fa ${d.icon}"></i>
@@ -177,7 +192,7 @@ frappe.pages['dem-page'].on_page_load = function (wrapper) {
                         </div>
                     </div>
                 `);
-            }
-        });
-    });
+			},
+		});
+	});
 };

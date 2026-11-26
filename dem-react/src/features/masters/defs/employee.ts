@@ -1,0 +1,82 @@
+import { HOME } from "@/lib/redirect";
+
+import type { MasterDef } from "../types";
+
+export const employee: MasterDef = {
+	key: "employees",
+	doctype: "DEM Employee",
+	title: "Employees",
+	single: "Employee",
+	path: `${HOME}/employees`,
+	group: "Expiry tracking",
+	hasStatus: true,
+	companyFilter: true,
+	search: ["employee_name", "id_iqama_number", "employee_id", "profession"],
+	columns: [
+		{ field: "employee_name", title: "Employee" },
+		{ field: "id_iqama_number", title: "ID / Iqama", width: 140 },
+		{ field: "profession", title: "Profession" },
+		{ field: "dem_entity", title: "Entity" },
+		{ field: "id_iqama_expiry", title: "Expiry", kind: "date", width: 120 },
+		{ field: "days_left", title: "Time left", kind: "days", width: 130 },
+		{ field: "status", title: "Status", kind: "status", width: 150 },
+	],
+	fields: [
+		{
+			name: "employee_name",
+			section: "Personal",
+			label: "Employee name",
+			type: "text",
+			required: true,
+		},
+		{ name: "employee_id", section: "Personal", label: "Employee ID", type: "text" },
+		{ name: "gender", section: "Personal", label: "Gender", type: "link", doctype: "Gender" },
+		{ name: "date_of_birth", section: "Personal", label: "Date of birth", type: "date" },
+		{
+			name: "profession",
+			section: "Personal",
+			label: "Profession",
+			type: "link",
+			doctype: "DEM Profession",
+			creatable: "profession_name",
+		},
+		{
+			name: "dem_entity",
+			section: "Employment",
+			label: "Entity",
+			type: "link",
+			doctype: "DEM Entity",
+			required: true,
+		},
+		{
+			name: "id_iqama_number",
+			section: "ID / Iqama",
+			label: "ID / Iqama number",
+			type: "text",
+			required: true,
+			help: "Digits only",
+		},
+		{
+			name: "id_iqama_expiry",
+			section: "ID / Iqama",
+			label: "ID / Iqama expiry date",
+			type: "date",
+			required: true,
+		},
+		{
+			name: "calendar_type",
+			section: "ID / Iqama",
+			label: "Calendar",
+			type: "select",
+			options: ["Gregorian", "Hijri"],
+			defaultValue: "Gregorian",
+		},
+		{
+			name: "attachment",
+			section: "Attachment",
+			label: "Supporting file",
+			type: "attach",
+			wide: true,
+		},
+	],
+};
