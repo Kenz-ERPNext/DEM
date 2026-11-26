@@ -8,6 +8,7 @@ from dem.api.access import (
 	revoke_client_access,
 )
 from dem.api.boot import get_boot
+from dem.api.calendar import get_expiry_calendar
 from dem.api.dashboard import get_company_detail, get_dashboard_summary
 from dem.api.expiries import get_upcoming_expiries, renew
 from dem.api.hierarchy import get_hierarchy
@@ -21,6 +22,7 @@ __all__ = [
 	"get_boot",
 	"get_company_detail",
 	"get_dashboard_summary",
+	"get_expiry_calendar",
 	"get_hierarchy",
 	"get_reminder_status",
 	"get_upcoming_expiries",

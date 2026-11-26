@@ -24,6 +24,7 @@ export function applyCssVars(root: HTMLElement = document.documentElement) {
 		"--dem-text": color.text,
 		"--dem-display": font.display,
 		"--dem-muted": color.textMuted,
+		"--dem-grid": color.grid,
 		"--dem-glass-bg": glass.bg,
 		"--dem-glass-strong": glass.bgStrong,
 		"--dem-glass-border": glass.border,

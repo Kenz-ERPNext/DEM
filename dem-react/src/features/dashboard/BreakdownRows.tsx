@@ -3,9 +3,24 @@
 
 import StackedBar from "@/components/StackedBar";
 import { initials } from "@/lib/format";
+import { STATUS_LABEL } from "@/lib/status";
 import { tokens } from "@/theme/tokens";
 
-import type { Counts } from "./types";
+import { SEGMENTS, type Counts } from "./types";
+
+/** The numbers behind a bar: a dot and a count for each status that has records. */
+function StatusCounts({ counts }: { counts: Counts }) {
+	return (
+		<div className="dem-counts">
+			{SEGMENTS.filter(({ count }) => counts[count] > 0).map(({ count, status }) => (
+				<span key={status}>
+					<i style={{ background: tokens.status[status].fill }} />
+					{counts[count]} {STATUS_LABEL[status].toLowerCase()}
+				</span>
+			))}
+		</div>
+	);
+}
 
 /** Each row's bar starts this much later than the one above it. */
 const ROW_STAGGER_MS = 70;
@@ -86,6 +101,7 @@ export default function BreakdownRows({ rows, badges, onPick }: Props) {
 							</span>
 						</div>
 						<StackedBar counts={counts} delay={i * ROW_STAGGER_MS} />
+						{badges && <StatusCounts counts={counts} />}
 					</div>
 				</div>
 			))}

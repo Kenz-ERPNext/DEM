@@ -16,6 +16,7 @@ import { DASHBOARD, FORGOT_PASSWORD, HOME, LOGIN } from "@/lib/redirect";
 import { hasDemAccess } from "@/lib/roles";
 
 const DashboardPage = lazy(() => import("@/features/dashboard/DashboardPage"));
+const AlertsPage = lazy(() => import("@/features/alerts/AlertsPage"));
 const HierarchyPage = lazy(() => import("@/features/hierarchy/HierarchyPage"));
 const MasterListPage = lazy(() => import("@/features/masters/MasterListPage"));
 
@@ -50,6 +51,7 @@ export default function AppRoutes() {
 				>
 					<Route index element={<Navigate to={DASHBOARD} replace />} />
 					<Route path="dashboard" element={<DashboardPage />} />
+					<Route path="alerts" element={<AlertsPage />} />
 					<Route path="hierarchy" element={<HierarchyPage />} />
 					{MASTERS.map((def) => (
 						<Route

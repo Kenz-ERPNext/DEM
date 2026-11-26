@@ -1,25 +1,14 @@
-// The filter row: the company picker and the status chips. The KPI cards set the same status.
+// The filter row: the company picker. The status is picked with the KPI cards (click one again to clear).
 
 import { Select } from "antd";
-
-import StatusChips from "@/components/StatusChips";
-import type { StatusKey } from "@/theme/tokens";
 
 interface Props {
 	companies: string[];
 	company?: string;
 	onCompany: (company?: string) => void;
-	status?: StatusKey;
-	onStatus: (status?: StatusKey) => void;
 }
 
-export default function DashboardHeader({
-	companies,
-	company,
-	onCompany,
-	status,
-	onStatus,
-}: Props) {
+export default function DashboardHeader({ companies, company, onCompany }: Props) {
 	return (
 		<div className="dem-filters">
 			<Select
@@ -32,7 +21,6 @@ export default function DashboardHeader({
 				onChange={onCompany}
 				options={companies.map((c) => ({ value: c, label: c }))}
 			/>
-			<StatusChips status={status} onChange={onStatus} />
 		</div>
 	);
 }

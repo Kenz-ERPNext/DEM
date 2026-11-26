@@ -4,6 +4,7 @@
 import { useCustom, useCustomMutation } from "@refinedev/core";
 import { useQueryClient } from "@tanstack/react-query";
 
+import type { ExpiryMonth } from "./month";
 import type { ExpiryRow, Summary } from "./types";
 
 /** "Needs attention" shows records that expire within this many days (or already did). */
@@ -46,4 +47,14 @@ export function useDashboardActions() {
 				document_number: documentNumber,
 			}),
 	};
+}
+
+/** Records expiring in each of the next six months. */
+export function useExpiryCalendar(company?: string) {
+	const { query } = useCustom<ExpiryMonth[]>({
+		url: "dem.api.get_expiry_calendar",
+		method: "get",
+		config: { query: { company } },
+	});
+	return query.data?.data ?? [];
 }

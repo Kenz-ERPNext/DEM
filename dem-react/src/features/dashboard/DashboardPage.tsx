@@ -11,10 +11,12 @@ import BreakdownCard from "./BreakdownCard";
 import CompaniesDrawer from "./CompaniesDrawer";
 import DashboardHeader from "./DashboardHeader";
 import KpiCards from "./KpiCards";
+import MonthChart from "./MonthChart";
 import RenewModal from "./RenewModal";
 import StatusDonut from "./StatusDonut";
+import UpcomingDates from "./UpcomingDates";
 import type { ExpiryRow } from "./types";
-import { useDashboardActions, useExpiries, useSummary } from "./useDashboard";
+import { useDashboardActions, useExpiries, useExpiryCalendar, useSummary } from "./useDashboard";
 
 /** "By company" shows this many; the rest are behind "View all". */
 const COMPANY_LIMIT = 5;
@@ -32,6 +34,7 @@ export default function DashboardPage() {
 	const { summary } = useSummary(company, apiStatus);
 	const everything = useSummary().summary;
 	const { rows, loading } = useExpiries(company, apiStatus);
+	const months = useExpiryCalendar(company);
 	const { renew } = useDashboardActions();
 
 	const companyRows = (summary?.by_company ?? []).map((c) => ({ label: c.company, counts: c }));
@@ -42,13 +45,15 @@ export default function DashboardPage() {
 				companies={(everything?.by_company ?? []).map((c) => c.company)}
 				company={company}
 				onCompany={setCompany}
-				status={status}
-				onStatus={setStatus}
 			/>
 			<KpiCards counts={counts?.totals} active={status} onSelect={setStatus} />
 
 			<div className="dem-row top">
 				<StatusDonut totals={summary?.totals} byKind={summary?.by_kind} />
+				<MonthChart months={months} />
+			</div>
+
+			<div className="dem-row pair">
 				<BreakdownCard
 					badges
 					limit={COMPANY_LIMIT}
@@ -58,6 +63,7 @@ export default function DashboardPage() {
 					onViewAll={() => setAllCompanies(true)}
 					onPick={setCompany}
 				/>
+				<UpcomingDates months={months} />
 			</div>
 
 			<div className="dem-row main">

@@ -12,6 +12,7 @@ import "./theme/shell.css";
 import "./theme/rail-motion.css";
 import "./theme/rail.css";
 import "./theme/dashboard.css";
+import "./theme/alerts.css";
 import "./theme/drawer.css";
 import "./theme/motion.css";
 
