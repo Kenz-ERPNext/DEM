@@ -1,0 +1,98 @@
+/* Hover and load animations. Values come from CSS variables set by cssVars.ts. */
+
+/* Cards: rise a little and cast a softer, wider shadow. */
+.dem-hover,
+.dem-lift {
+	transition:
+		transform var(--dem-med) var(--dem-ease),
+		box-shadow var(--dem-med) var(--dem-ease),
+		border-color var(--dem-med) var(--dem-ease);
+}
+.dem-hover:hover {
+	transform: translateY(-3px);
+	border-color: color-mix(in srgb, var(--dem-accent) 45%, white);
+	box-shadow: 0 16px 38px rgba(30, 61, 105, 0.14);
+}
+
+/* The four number cards: a lift with a glow in their status colour (--glow), the icon tilts. */
+.dem-lift:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 18px 40px color-mix(in srgb, var(--glow, var(--dem-primary)) 38%, transparent);
+}
+.dem-lift:active {
+	transform: translateY(-2px);
+	transition-duration: var(--dem-fast);
+}
+.dem-lift .ic {
+	transition: transform var(--dem-med) var(--dem-ease);
+}
+.dem-lift:hover .ic {
+	transform: scale(1.12) rotate(-6deg);
+}
+
+/* A row you can click (a company) nudges toward the click. */
+.dem-nudge {
+	transition: transform var(--dem-fast) var(--dem-ease);
+}
+.dem-nudge:hover {
+	transform: translateX(4px);
+}
+
+/* Cards fade up when the page loads, one after the other. `backwards` so the hover
+   transform is free once the animation is over. */
+.dem-fade {
+	animation: dem-fade var(--dem-slow) var(--dem-ease) backwards;
+}
+.dem-row > .dem-fade:nth-child(2) {
+	animation-delay: 70ms;
+}
+.dem-row > .dem-fade:nth-child(3) {
+	animation-delay: 140ms;
+}
+.dem-row > .dem-fade:nth-child(4) {
+	animation-delay: 210ms;
+}
+@keyframes dem-fade {
+	from {
+		opacity: 0;
+		transform: translateY(var(--dem-sm));
+	}
+}
+
+/* The donut's arcs draw themselves round (stroke-dasharray) when it appears or the numbers change. */
+.dem-arc {
+	transition:
+		stroke-dasharray 900ms var(--dem-ease),
+		stroke-dashoffset 900ms var(--dem-ease),
+		stroke-width var(--dem-fast),
+		opacity var(--dem-fast);
+}
+
+/* Segments of the stacked bars grow in from the left; hovering one darkens it a little. */
+.dem-seg {
+	transition:
+		width var(--dem-slow) var(--dem-ease),
+		filter var(--dem-fast);
+}
+.dem-seg:hover {
+	filter: brightness(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dem-hover,
+	.dem-lift,
+	.dem-lift .ic,
+	.dem-nudge,
+	.dem-fade,
+	.dem-seg,
+	.dem-arc {
+		animation: none;
+		transition: none;
+	}
+	.dem-hover:hover,
+	.dem-lift:hover,
+	.dem-lift:hover .ic,
+	.dem-nudge:hover {
+		transform: none;
+	}
+}

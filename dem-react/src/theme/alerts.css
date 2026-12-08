@@ -1,0 +1,142 @@
+/* The alerts popup under the bell (AlertsBell, AlertRow). Values are CSS variables from
+   cssVars.ts. */
+
+.dem-alerts-pop .ant-popover-inner {
+	padding: 0;
+	overflow: hidden;
+	border-radius: 18px;
+	box-shadow: 0 18px 48px rgba(30, 61, 105, 0.2);
+}
+.dem-alerts {
+	width: 380px;
+	max-width: calc(100vw - 32px);
+}
+.dem-alerts .head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 14px 16px 12px;
+	border-bottom: 1px solid var(--dem-border);
+}
+.dem-alerts .head strong {
+	font-size: 16px;
+}
+.dem-alerts .head .ant-btn {
+	margin-left: auto;
+	padding: 0;
+}
+.dem-alerts .new {
+	padding: 1px 9px;
+	border-radius: 999px;
+	background: var(--dem-primary);
+	color: var(--dem-on-primary);
+	font-size: 12px;
+	font-weight: 600;
+}
+.dem-alerts .caught-up {
+	color: var(--dem-valid);
+	font-size: 13px;
+}
+.dem-alerts .list {
+	display: grid;
+	gap: 6px;
+	max-height: 380px;
+	padding: 8px;
+	overflow-y: auto;
+}
+.dem-alert {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--dem-hover-bg);
+	text-align: left;
+	font: inherit;
+	cursor: pointer;
+	transition:
+		background var(--dem-fast) var(--dem-ease),
+		transform var(--dem-fast) var(--dem-ease);
+}
+.dem-alert:hover {
+	background: #e8eef8;
+	transform: translateX(2px);
+}
+.dem-alert .ic {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	flex: none;
+	border-radius: 12px;
+	background: var(--dem-primary);
+	color: var(--dem-on-primary);
+	font-size: 17px;
+}
+.dem-alert .body {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	gap: 2px;
+}
+.dem-alert .subject {
+	font-weight: 600;
+	line-height: 1.35;
+}
+.dem-alert .time {
+	color: var(--dem-muted);
+	font-size: 12px;
+}
+.dem-alert .dot {
+	width: 10px;
+	height: 10px;
+	flex: none;
+	border-radius: 50%;
+	background: var(--dem-accent);
+	box-shadow: 0 0 0 4px rgba(51, 178, 161, 0.18);
+}
+.dem-alert .state {
+	flex: none;
+	color: var(--dem-valid);
+	font-size: 14px;
+}
+/* Read: no fill, a muted icon and text */
+.dem-alert.read {
+	background: transparent;
+}
+.dem-alert.read:hover {
+	background: var(--dem-hover-bg);
+}
+.dem-alert.read .ic {
+	background: var(--dem-hover-bg);
+	color: var(--dem-muted);
+}
+.dem-alert.read .subject {
+	color: var(--dem-muted);
+	font-weight: 400;
+}
+.dem-alerts .more {
+	display: block;
+	width: 100%;
+	padding: 12px;
+	border: 0;
+	border-top: 1px solid var(--dem-border);
+	background: transparent;
+	color: var(--dem-primary);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.dem-alerts .more:hover {
+	background: var(--dem-hover-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.dem-alert {
+		transition: none;
+	}
+	.dem-alert:hover {
+		transform: none;
+	}
+}

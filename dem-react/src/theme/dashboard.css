@@ -1,0 +1,162 @@
+/* Dashboard grids: KPI row, status mix + companies, table + side cards (responsive). */
+
+/* dashboard grids */
+.dem-row {
+	display: grid;
+	gap: 18px;
+	min-width: 0;
+}
+.dem-row.kpis {
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.dem-row.top {
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.dem-row.main {
+	grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+}
+
+.dem-row-table .ant-table-cell {
+	white-space: nowrap;
+}
+.dem-row-table .ant-table-cell.wrap {
+	white-space: normal;
+}
+
+@media (max-width: 1100px) {
+	.dem-row.top,
+	.dem-row.main {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.dem-row.kpis {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* Needs attention and By document type keep one height (a full page of 7 rows), so the
+   layout does not jump when the table has fewer rows (last page, a filter). */
+@media (min-width: 1101px) {
+	.dem-row.main > .dem-card {
+		min-height: 650px;
+	}
+}
+
+/* Expiries by month (MonthChart) */
+.dem-months {
+	display: flex;
+	gap: 12px;
+	height: 250px;
+}
+.dem-months .col {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+.dem-months .well {
+	flex: 1;
+	width: 100%;
+	display: flex;
+	align-items: flex-end;
+	border-radius: 12px;
+	background: var(--dem-grid);
+	overflow: hidden;
+}
+.dem-months .bar {
+	width: 100%;
+	border-radius: 12px;
+	background: linear-gradient(180deg, #4d7bc0, #1e3d69);
+	transition: height 700ms var(--dem-ease);
+}
+.dem-months .bar.now {
+	background: linear-gradient(180deg, #e3a02f, #b36b0a);
+}
+.dem-months .n {
+	font-weight: 700;
+}
+.dem-months .m {
+	color: var(--dem-muted);
+	font-size: 13px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.dem-months .bar {
+		transition: none;
+	}
+}
+
+/* By company beside Upcoming expiry dates */
+.dem-row.pair {
+	grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+@media (max-width: 1100px) {
+	.dem-row.pair {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.dem-dates {
+	display: flex;
+	height: 100%;
+	flex-direction: column;
+	justify-content: space-around;
+	gap: 10px;
+}
+.dem-date-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.dem-date-row .chip {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	flex: none;
+	border-radius: 12px;
+	background: var(--dem-hover-bg);
+	color: var(--dem-primary);
+	font-size: 12px;
+	line-height: 1.1;
+}
+.dem-date-row .chip strong {
+	font-size: 17px;
+}
+.dem-date-row .what {
+	flex: 1;
+	min-width: 0;
+	display: grid;
+}
+.dem-date-row .what > * {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.dem-date-row small {
+	color: var(--dem-muted);
+}
+.dem-date-row .left {
+	color: var(--dem-muted);
+	white-space: nowrap;
+}
+.dem-date-row .left.hot {
+	color: var(--dem-expired);
+	font-weight: 600;
+}
+
+/* The status numbers under a company's bar (BreakdownRows) */
+.dem-counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin-top: 6px;
+	color: var(--dem-muted);
+	font-size: 12px;
+}
+.dem-counts i {
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 5px;
+	border-radius: 50%;
+}

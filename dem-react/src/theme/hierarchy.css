@@ -1,0 +1,135 @@
+/* The hierarchy page: rows fade in one after the other, open and close with a slide, the
+   chevron turns, badges pop in and a hovered row lights up. (--i is a row's number.) */
+
+.dem-tree-node {
+	animation: dem-fade var(--dem-slow) var(--dem-ease) backwards;
+	animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.dem-tree-head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 8px;
+	border: 0;
+	border-radius: 12px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: background var(--dem-fast) var(--dem-ease);
+}
+.dem-tree-head:hover {
+	background: var(--dem-hover-bg);
+}
+.dem-tree-head .chev {
+	font-size: 10px;
+	color: var(--dem-muted);
+	transition: transform var(--dem-med) var(--dem-ease);
+}
+.dem-tree-head[aria-expanded="true"] .chev {
+	transform: rotate(90deg);
+}
+.dem-tree-icon {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: var(--dem-hover-bg);
+	color: var(--dem-primary);
+	transition: transform var(--dem-med) var(--dem-ease);
+}
+.dem-tree-head:hover .dem-tree-icon {
+	transform: scale(1.1) rotate(-5deg);
+}
+
+/* Children slide open (grid rows 0fr to 1fr); the rows inside fade in one after the other. */
+.dem-tree-children {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		grid-template-rows var(--dem-med) var(--dem-ease),
+		opacity var(--dem-med) var(--dem-ease),
+		visibility 0s linear var(--dem-med);
+}
+.dem-tree-children.open {
+	grid-template-rows: 1fr;
+	opacity: 1;
+	visibility: visible;
+	transition-delay: 0s;
+}
+.dem-tree-children > .inner {
+	min-height: 0;
+	overflow: hidden;
+	margin-left: 22px;
+	padding-left: 12px;
+	border-left: 1px solid var(--dem-border);
+}
+.dem-tree-children.open > .inner > .dem-tree-node,
+.dem-tree-children.open > .inner > .dem-tree-row {
+	animation: dem-tree-in var(--dem-med) var(--dem-ease) backwards;
+	animation-delay: calc(var(--i, 0) * 45ms);
+}
+@keyframes dem-tree-in {
+	from {
+		opacity: 0;
+		transform: translateX(-10px);
+	}
+}
+
+/* A record: a clickable row that nudges right and lights up. */
+.dem-tree-row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 6px 8px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition:
+		background var(--dem-fast) var(--dem-ease),
+		transform var(--dem-fast) var(--dem-ease);
+}
+.dem-tree-row:hover {
+	background: var(--dem-hover-bg);
+	transform: translateX(4px);
+}
+
+/* Count badges pop in. */
+.dem-pop {
+	animation: dem-pop var(--dem-med) cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+	animation-delay: 200ms;
+}
+@keyframes dem-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.6);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dem-tree-node,
+	.dem-tree-children,
+	.dem-tree-children > .inner > *,
+	.dem-tree-head .chev,
+	.dem-tree-icon,
+	.dem-tree-row,
+	.dem-pop {
+		animation: none !important;
+		transition: none !important;
+	}
+	.dem-tree-head:hover .dem-tree-icon,
+	.dem-tree-row:hover {
+		transform: none;
+	}
+}

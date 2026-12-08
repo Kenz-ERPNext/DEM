@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 700" preserveAspectRatio="xMidYMid slice"><style>
+.fl{animation:fl 6s ease-in-out infinite}.fl.b{animation-duration:7.5s;animation-delay:-2s}.fl.c{animation-duration:5s;animation-delay:-3s}
+@keyframes fl{50%{transform:translateY(-9px)}}
+.bell{transform-box:fill-box;transform-origin:50% 0;animation:ring 3.4s ease-in-out infinite}
+@keyframes ring{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(14deg)}70%{transform:rotate(-12deg)}78%{transform:rotate(8deg)}86%{transform:rotate(-4deg)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}.sway.b{animation-duration:6.5s;animation-delay:-1.5s}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+.grow{transform-box:fill-box;transform-origin:0 50%;animation:grow 3.6s ease-in-out infinite alternate}.grow.b{animation-delay:-.8s}.grow.c{animation-delay:-1.6s}.grow.d{animation-delay:-2.4s}
+@keyframes grow{from{transform:scaleX(.78)}to{transform:scaleX(1)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.point{transform-box:fill-box;transform-origin:0 100%;animation:point 3s ease-in-out infinite alternate}
+@keyframes point{to{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+  <!-- waves -->
+  <rect width="760" height="700" fill="#E4F5F2"/>
+  <path d="M330 0H760V350C705 392 648 330 598 276C540 214 468 252 420 188C388 146 356 70 330 0Z" fill="#6FCFC1"/>
+  <path d="M0 150C70 100 128 140 156 214C186 292 98 340 0 330Z" fill="#CDEDE8"/>
+  <g transform="translate(0 60)"><path d="M0 548C128 492 236 566 360 534C492 500 590 566 760 508V640H0Z" fill="#A9E0D8"/>
+  <path d="M0 600C150 566 260 620 400 596C540 572 650 618 760 590V640H0Z" fill="#6FCFC1" opacity=".55"/></g>
+  <circle cx="676" cy="96" r="52" fill="#CDEDE8" opacity=".7"/><circle cx="700" cy="40" r="14" fill="#A9E0D8"/>
+
+  <g transform="translate(60 104) scale(.88)">
+  <!-- floor shadows -->
+  <ellipse cx="128" cy="574" rx="64" ry="9" fill="#14264F" opacity=".16"/><ellipse cx="622" cy="574" rx="64" ry="9" fill="#14264F" opacity=".16"/>
+  <ellipse cx="360" cy="574" rx="200" ry="10" fill="#14264F" opacity=".12"/>
+
+  <!-- floating: calendar -->
+  <g class="fl b"><g transform="translate(34 96)">
+    <rect width="112" height="104" rx="14" fill="#FFFFFF" stroke="#CFDCF5"/>
+    <path d="M0 14a14 14 0 0 1 14-14h84a14 14 0 0 1 14 14v18H0z" fill="#E0344F"/>
+    <rect x="24" y="-6" width="8" height="16" rx="4" fill="#14264F"/><rect x="80" y="-6" width="8" height="16" rx="4" fill="#14264F"/>
+    <g fill="#CFDCF5"><rect x="14" y="44" width="14" height="10" rx="3"/><rect x="34" y="44" width="14" height="10" rx="3"/><rect x="54" y="44" width="14" height="10" rx="3"/><rect x="74" y="44" width="14" height="10" rx="3"/>
+      <rect x="14" y="60" width="14" height="10" rx="3"/><rect x="34" y="60" width="14" height="10" rx="3"/><rect x="74" y="60" width="14" height="10" rx="3"/>
+      <rect x="14" y="76" width="14" height="10" rx="3"/><rect x="34" y="76" width="14" height="10" rx="3"/><rect x="54" y="76" width="14" height="10" rx="3"/></g>
+    <rect x="54" y="60" width="14" height="10" rx="3" fill="#D98A00"/>
+    <g class="bell" transform="translate(88 70)"><path d="M12 2a8 8 0 0 0-8 8c0 7-3 9-3 9h22s-3-2-3-9a8 8 0 0 0-8-8z" fill="#D98A00"/><circle cx="12" cy="23" r="3" fill="#D98A00"/><circle cx="21" cy="3" r="5" fill="#E0344F" stroke="#FFFFFF" stroke-width="2"/></g>
+  </g></g>
+
+  <!-- floating: licence with check -->
+  <g class="fl"><g transform="translate(572 92)">
+    <rect width="140" height="92" rx="14" fill="#FFFFFF" stroke="#CFDCF5"/>
+    <circle cx="30" cy="32" r="16" fill="#16A34A"/><path d="m22 32 6 6 11-12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="56" y="22" width="68" height="8" rx="4" fill="#CFDCF5"/><rect x="56" y="38" width="46" height="8" rx="4" fill="#CFDCF5"/>
+    <rect x="14" y="62" width="112" height="8" rx="4" fill="#EAF2F9"/><rect x="14" y="62" width="78" height="8" rx="4" fill="#1E3D69"/>
+    <text x="14" y="84" font-size="9" font-weight="700" fill="#6B7280" font-family="Manrope, sans-serif">VALID · 45 DAYS</text>
+  </g></g>
+
+  <!-- floating: shield -->
+  <g class="fl c"><g transform="translate(378 76)"><circle cx="30" cy="30" r="30" fill="#1E3D69"/><path d="M30 14l-14 5v10c0 9 6 15 14 18 8-3 14-9 14-18V19z" fill="#fff" opacity=".95"/><path d="m23 30 5 5 10-11" fill="none" stroke="#1E3D69" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+
+  <!-- desk -->
+  <rect x="196" y="408" width="332" height="14" rx="7" fill="#1E3D69"/>
+  <rect x="216" y="422" width="10" height="150" rx="4" fill="#1E3D69"/><rect x="498" y="422" width="10" height="150" rx="4" fill="#1E3D69"/>
+  <rect x="230" y="440" width="112" height="46" rx="8" fill="#6FCFC1" opacity=".5"/><circle cx="286" cy="463" r="4" fill="#1E3D69"/>
+  <!-- mug + desk plant -->
+  <g transform="translate(462 384)"><rect width="22" height="24" rx="5" fill="#FF7A59"/><path d="M22 6h5a5 5 0 0 1 0 12h-5" fill="none" stroke="#FF7A59" stroke-width="3.4"/><path d="M6 -4c0-5 6-5 6-10M13 -4c0-5 6-5 6-10" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" opacity=".6"/></g>
+  <g transform="translate(214 372)"><path d="M0 36h26l-3 -22h-20z" fill="#FF9F43"/><g class="sway"><path d="M13 14C9 2 2-2-2-4c-1 8 4 16 15 18z" fill="#55C58D"/><path d="M13 14C17 0 24-4 30-4c0 9-6 16-17 18z" fill="#2FA36B"/></g></g>
+
+  <!-- monitor -->
+  <rect x="322" y="372" width="40" height="36" fill="#9DB3D8"/><rect x="290" y="402" width="104" height="8" rx="4" fill="#9DB3D8"/>
+  <rect x="196" y="150" width="332" height="226" rx="16" fill="#14264F"/>
+  <rect x="208" y="162" width="308" height="202" rx="9" fill="#FFFFFF"/>
+  <rect x="208" y="162" width="308" height="24" rx="9" fill="#EAF2F9"/><rect x="208" y="176" width="308" height="10" fill="#EAF2F9"/>
+  <circle cx="222" cy="174" r="3.4" fill="#E0344F"/><circle cx="233" cy="174" r="3.4" fill="#D98A00"/><circle cx="244" cy="174" r="3.4" fill="#16A34A"/>
+  <text x="372" y="178" text-anchor="middle" font-size="10" font-weight="800" letter-spacing="2" fill="#6B7280" font-family="Sora, sans-serif">WELCOME</text>
+  <!-- kpis -->
+  <g font-family="Sora, sans-serif">
+    <rect x="218" y="196" width="92" height="44" rx="9" fill="#EAF2F9"/><circle cx="231" cy="209" r="4" fill="#E0344F"/><text x="240" y="213" font-size="9" fill="#6B7280" font-family="Manrope, sans-serif" font-weight="700">Expired</text><text x="228" y="233" font-size="19" font-weight="700" fill="#1F2937">9</text>
+    <rect x="316" y="196" width="92" height="44" rx="9" fill="#EAF2F9"/><circle cx="329" cy="209" r="4" fill="#D98A00"/><text x="338" y="213" font-size="9" fill="#6B7280" font-family="Manrope, sans-serif" font-weight="700">Soon</text><text x="326" y="233" font-size="19" font-weight="700" fill="#1F2937">15</text>
+    <rect x="414" y="196" width="92" height="44" rx="9" fill="#EAF2F9"/><circle cx="427" cy="209" r="4" fill="#16A34A"/><text x="436" y="213" font-size="9" fill="#6B7280" font-family="Manrope, sans-serif" font-weight="700">Valid</text><text x="424" y="233" font-size="19" font-weight="700" fill="#1F2937">18</text>
+  </g>
+  <!-- donut -->
+  <g transform="translate(262 304) rotate(-90)"><circle r="30" fill="none" stroke="#EAF2F9" stroke-width="12"/>
+    <circle r="30" fill="none" stroke="#16A34A" stroke-width="12" stroke-dasharray="72 189" stroke-dashoffset="0"/>
+    <circle r="30" fill="none" stroke="#D98A00" stroke-width="12" stroke-dasharray="52 189" stroke-dashoffset="-74"/>
+    <circle r="30" fill="none" stroke="#E0344F" stroke-width="12" stroke-dasharray="38 189" stroke-dashoffset="-128"/></g>
+  <text x="262" y="309" text-anchor="middle" font-size="15" font-weight="700" fill="#1F2937" font-family="Sora, sans-serif">42</text>
+  <!-- bars -->
+  <g><rect x="322" y="268" width="170" height="9" rx="4.5" fill="#EAF2F9"/><rect class="grow" x="322" y="268" width="150" height="9" rx="4.5" fill="#1E3D69"/>
+     <rect x="322" y="286" width="170" height="9" rx="4.5" fill="#EAF2F9"/><rect class="grow b" x="322" y="286" width="112" height="9" rx="4.5" fill="#33B2A1"/>
+     <rect x="322" y="304" width="170" height="9" rx="4.5" fill="#EAF2F9"/><rect class="grow c" x="322" y="304" width="132" height="9" rx="4.5" fill="#1E3D69"/>
+     <rect x="322" y="322" width="170" height="9" rx="4.5" fill="#EAF2F9"/><rect class="grow d" x="322" y="322" width="74" height="9" rx="4.5" fill="#D98A00"/></g>
+  <g class="pulse"><rect x="404" y="338" width="102" height="18" rx="9" fill="#D98A00"/><text x="455" y="350.5" text-anchor="middle" font-size="9" font-weight="800" fill="#2a1b00" font-family="Manrope, sans-serif">Baladiya · 7 days</text></g>
+
+  <!-- woman (left) -->
+  <g>
+    <rect x="110" y="404" width="17" height="162" rx="8.5" fill="#27335E"/><rect x="132" y="404" width="17" height="162" rx="8.5" fill="#35417A"/>
+    <ellipse cx="116" cy="570" rx="17" ry="7" fill="#14264F"/><ellipse cx="146" cy="570" rx="17" ry="7" fill="#14264F"/>
+    <path d="M98 410V318c0-22 14-34 32-34s32 12 32 34v92z" fill="#33B2A1"/>
+    <rect x="122" y="268" width="16" height="22" rx="7" fill="#F3B58D"/>
+    <circle cx="130" cy="252" r="23" fill="#F3B58D"/>
+    <path d="M106 254c-4-26 12-40 28-40 18 0 26 14 22 34-4-14-12-20-24-20-12 0-20 8-26 26z" fill="#3A2316"/><ellipse cx="154" cy="262" rx="8" ry="16" fill="#3A2316"/>
+    <circle cx="123" cy="254" r="2" fill="#14264F"/><circle cx="138" cy="254" r="2" fill="#14264F"/><path d="M125 262q5 4 10 0" fill="none" stroke="#14264F" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- arm pointing at screen -->
+    <g class="point"><path d="M158 312L192 292" stroke="#33B2A1" stroke-width="15" stroke-linecap="round"/><path d="M192 292L212 268" stroke="#F3B58D" stroke-width="10" stroke-linecap="round"/><circle cx="215" cy="264" r="7" fill="#F3B58D"/></g>
+    <!-- arm with clipboard -->
+    <path d="M102 318L94 368" stroke="#33B2A1" stroke-width="15" stroke-linecap="round"/>
+    <g transform="translate(70 352) rotate(-8)"><rect width="38" height="50" rx="5" fill="#FFFFFF" stroke="#CFDCF5" stroke-width="2"/><rect x="12" y="-4" width="14" height="8" rx="3" fill="#14264F"/>
+      <path d="m8 16 4 4 7-8M8 30l4 4 7-8" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="24" y="15" width="10" height="4" rx="2" fill="#CFDCF5"/><rect x="24" y="29" width="10" height="4" rx="2" fill="#CFDCF5"/><rect x="8" y="40" width="26" height="4" rx="2" fill="#CFDCF5"/></g>
+    <circle cx="96" cy="366" r="7" fill="#F3B58D"/>
+  </g>
+
+  <!-- man (right) -->
+  <g>
+    <rect x="590" y="404" width="17" height="162" rx="8.5" fill="#35417A"/><rect x="612" y="404" width="17" height="162" rx="8.5" fill="#27335E"/>
+    <ellipse cx="598" cy="570" rx="17" ry="7" fill="#14264F"/><ellipse cx="628" cy="570" rx="17" ry="7" fill="#14264F"/>
+    <path d="M578 410V322c0-22 14-34 32-34s32 12 32 34v88z" fill="#FF7A59"/>
+    <rect x="602" y="272" width="16" height="22" rx="7" fill="#B97A52"/>
+    <circle cx="610" cy="256" r="23" fill="#B97A52"/>
+    <path d="M587 254c-3-24 10-40 25-40 17 0 25 14 23 36-3-12-8-20-20-20-14 0-22 8-28 24z" fill="#1C1D2C"/><path d="M590 262c1 14 8 24 20 24 12 0 19-8 20-22-8 6-14 8-20 8s-14-2-20-10z" fill="#1C1D2C" opacity=".9"/>
+    <circle cx="603" cy="256" r="2" fill="#14264F"/><circle cx="618" cy="256" r="2" fill="#14264F"/><path d="M605 266q5 4 10 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- arm holding tablet -->
+    <path d="M582 322L560 366" stroke="#FF7A59" stroke-width="15" stroke-linecap="round"/><path d="M560 366L574 392" stroke="#B97A52" stroke-width="10" stroke-linecap="round"/>
+    <g transform="translate(520 330) rotate(-12)"><rect width="52" height="68" rx="8" fill="#14264F"/><rect x="5" y="6" width="42" height="56" rx="4" fill="#FFFFFF"/>
+      <circle cx="26" cy="24" r="11" fill="#16A34A"/><path d="m20 24 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="42" width="28" height="4" rx="2" fill="#CFDCF5"/><rect x="12" y="50" width="20" height="4" rx="2" fill="#CFDCF5"/></g>
+    <circle cx="570" cy="392" r="7" fill="#B97A52"/>
+    <!-- other arm waving -->
+    <g class="point"><path d="M640 322L668 286" stroke="#FF7A59" stroke-width="15" stroke-linecap="round"/><path d="M668 286L676 254" stroke="#B97A52" stroke-width="10" stroke-linecap="round"/><circle cx="677" cy="249" r="7" fill="#B97A52"/></g>
+  </g>
+
+  <!-- plants -->
+  <g transform="translate(18 470)"><g class="sway"><path d="M40 70C30 40 8 28-6 26c-2 28 14 52 46 44z" fill="#2FA36B"/><path d="M42 70C48 34 66 14 86 10c4 30-10 54-44 60z" fill="#55C58D"/><path d="M40 70C38 40 36 14 28-6c-14 18-12 52 12 76z" fill="#1F7A54"/></g>
+    <path d="M14 70h54l-6 40a6 6 0 0 1-6 5H26a6 6 0 0 1-6-5z" fill="#FF9F43"/><rect x="10" y="64" width="62" height="10" rx="5" fill="#FF7A59"/></g>
+  <g transform="translate(662 450)"><g class="sway b"><path d="M34 92C26 56 40 24 62 6c8 36 0 70-28 86z" fill="#1F7A54"/><path d="M32 92C16 62 -4 54-20 56c2 26 22 44 52 36z" fill="#2FA36B"/><path d="M36 92C50 70 76 60 96 66c-6 22-28 34-60 26z" fill="#55C58D"/></g>
+    <path d="M8 92h58l-6 34a6 6 0 0 1-6 5H20a6 6 0 0 1-6-5z" fill="#33B2A1"/><rect x="4" y="86" width="66" height="10" rx="5" fill="#33B2A1"/></g>
+  </g>
+</svg>

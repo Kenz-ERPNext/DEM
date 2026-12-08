@@ -25,8 +25,6 @@ def execute():
 		frappe.rename_doc("Workspace", old, "DEM", force=True)
 
 	if frappe.db.exists("Workspace", "DEM"):
-		frappe.db.set_value(
-			"Workspace", "DEM", {"title": "DEM", "label": "DEM"}, update_modified=False
-		)
+		frappe.db.set_value("Workspace", "DEM", {"title": "DEM", "label": "DEM"}, update_modified=False)
 
 	frappe.db.commit()

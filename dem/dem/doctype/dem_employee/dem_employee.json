@@ -1,36 +1,44 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:employee_id",
- "creation": "2026-01-07 12:07:34.212384",
+ "autoname": "format:EMP-{#####}",
+ "creation": "2026-11-25 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "employee_id",
   "employee_name",
-  "column_break_fomz",
+  "employee_id",
   "gender",
+  "cb1",
   "date_of_birth",
-  "company_details_section",
+  "profession",
+  "sb_entity",
+  "dem_entity",
+  "cb2",
   "dem_company",
-  "column_break_erke",
-  "dem_branch"
+  "sb_id",
+  "id_iqama_number",
+  "cb3",
+  "id_iqama_expiry",
+  "calendar_type",
+  "attachment",
+  "sb_status",
+  "days_left",
+  "cb_s",
+  "status"
  ],
  "fields": [
   {
-   "fieldname": "employee_id",
-   "fieldtype": "Data",
-   "label": "Employee ID",
-   "unique": 1
-  },
-  {
    "fieldname": "employee_name",
    "fieldtype": "Data",
-   "label": "Employee Name"
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "reqd": 1
   },
   {
-   "fieldname": "column_break_fomz",
-   "fieldtype": "Column Break"
+   "fieldname": "employee_id",
+   "fieldtype": "Data",
+   "label": "Employee ID"
   },
   {
    "fieldname": "gender",
@@ -39,40 +47,117 @@
    "options": "Gender"
   },
   {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
    "fieldname": "date_of_birth",
    "fieldtype": "Date",
    "label": "Date of Birth"
   },
   {
-   "fieldname": "company_details_section",
-   "fieldtype": "Section Break",
-   "label": "Company Details"
+   "fieldname": "profession",
+   "fieldtype": "Link",
+   "label": "Profession",
+   "options": "DEM Profession"
   },
   {
-   "fieldname": "column_break_erke",
+   "fieldname": "sb_entity",
+   "fieldtype": "Section Break",
+   "label": "Entity"
+  },
+  {
+   "fieldname": "dem_entity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Entity",
+   "options": "DEM Entity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb2",
    "fieldtype": "Column Break"
   },
   {
+   "fetch_from": "dem_entity.dem_company",
    "fieldname": "dem_company",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Company",
-   "options": "DEM Company"
+   "options": "DEM Company",
+   "read_only": 1
   },
   {
-   "fieldname": "dem_branch",
-   "fieldtype": "Link",
-   "label": "Branch",
-   "options": "DEM Branch"
+   "fieldname": "sb_id",
+   "fieldtype": "Section Break",
+   "label": "ID / Iqama"
+  },
+  {
+   "fieldname": "id_iqama_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "ID / Iqama Number",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "id_iqama_expiry",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "ID / Iqama Expiry Date",
+   "reqd": 1
+  },
+  {
+   "default": "Gregorian",
+   "fieldname": "calendar_type",
+   "fieldtype": "Select",
+   "label": "Calendar",
+   "options": "Gregorian\nHijri"
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting File"
+  },
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "days_left",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Days Left",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "\nValid\nExpiring Soon\nExpired\nNo Expiry",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-09 13:05:59.224072",
+ "modified": "2026-11-25 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "DEM",
  "name": "DEM Employee",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -86,11 +171,58 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Admin"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Accounts User"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Task Staff"
   }
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
+ "search_fields": "employee_name,id_iqama_number",
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
 }

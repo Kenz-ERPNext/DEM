@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"GOGXY3nHV9\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Document Expiry Management</span>\",\"col\":12}},{\"id\":\"SlJWWNYsWd\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"DEM Portal Page\",\"col\":3}},{\"id\":\"yQ3tRO1LNb\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"HKNmBnzc_6\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Hierarchy\",\"col\":3}},{\"id\":\"Cet_seEufS\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"kzVnFgB7_y\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Company\",\"col\":3}},{\"id\":\"XFTkC9upVj\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Branch\",\"col\":3}},{\"id\":\"u1Ismk7BqP\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"p_RNypWCaO\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee\",\"col\":3}},{\"id\":\"3NYCOJC79a\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle\",\"col\":3}},{\"id\":\"yH_OpkDdnr\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Official Documents\",\"col\":3}}]",
+ "content": "[{\"id\":\"OC0pqYkhTq\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Document Expiry Management</span>\",\"col\":12}},{\"id\":\"TIJpwo5iEi\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h6\\\"><b>Overview</b></span>\",\"col\":12}},{\"id\":\"3zmdKQ1bLR\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"DEM Portal Page\",\"col\":3}},{\"id\":\"ihx6mQaWLY\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Hierarchy\",\"col\":3}},{\"id\":\"xdat4qAmX6\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"tmyjBUc5dy\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h6\\\"><b>Structure</b></span>\",\"col\":12}},{\"id\":\"7MoMJKdM3Y\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Client\",\"col\":3}},{\"id\":\"mwd0bSlFX2\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Company\",\"col\":3}},{\"id\":\"Y8fymSIHxE\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Entity\",\"col\":3}},{\"id\":\"LMGA7wUFHx\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"zGiUhBctRd\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h6\\\"><b>Expiry Records</b></span>\",\"col\":12}},{\"id\":\"5KCmuAzTvR\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Official Documents\",\"col\":3}},{\"id\":\"hncIoRzwWD\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Employee\",\"col\":3}},{\"id\":\"o3Bg9ifDIA\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Vehicle\",\"col\":3}},{\"id\":\"7UhFMEABi1\",\"type\":\"spacer\",\"data\":{\"col\":12}},{\"id\":\"bgiNRSeQjK\",\"type\":\"paragraph\",\"data\":{\"text\":\"<span class=\\\"h6\\\"><b>Masters</b></span>\",\"col\":12}},{\"id\":\"HcsvnC9f3K\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Document Type\",\"col\":3}},{\"id\":\"aYPiAMJQmJ\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Profession\",\"col\":3}},{\"id\":\"7UAGntK2NZ\",\"type\":\"spacer\",\"data\":{\"col\":12}}]",
  "creation": "2026-01-06 14:18:10.509984",
  "custom_blocks": [],
  "docstatus": 0,
@@ -12,7 +12,7 @@
  "is_hidden": 0,
  "label": "DEM",
  "links": [],
- "modified": "2026-06-22 16:35:00.000000",
+ "modified": "2026-11-26 14:30:00.000000",
  "modified_by": "Administrator",
  "module": "DEM",
  "name": "DEM",
@@ -27,10 +27,9 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Company",
-   "link_to": "DEM Company",
-   "stats_filter": "[]",
-   "type": "DocType"
+   "label": "DEM Portal Page",
+   "link_to": "dem-page",
+   "type": "Page"
   },
   {
    "color": "Grey",
@@ -42,23 +41,32 @@
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Official Documents",
-   "link_to": "DEM Official Documents",
+   "label": "Client",
+   "link_to": "DEM Client",
    "stats_filter": "[]",
    "type": "DocType"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "DEM Portal Page",
-   "link_to": "dem-page",
-   "type": "Page"
+   "label": "Company",
+   "link_to": "DEM Company",
+   "stats_filter": "[]",
+   "type": "DocType"
   },
   {
    "color": "Grey",
    "doc_view": "List",
-   "label": "Branch",
-   "link_to": "DEM Branch",
+   "label": "Entity",
+   "link_to": "DEM Entity",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Official Documents",
+   "link_to": "DEM Official Documents",
    "stats_filter": "[]",
    "type": "DocType"
   },
@@ -75,6 +83,22 @@
    "doc_view": "List",
    "label": "Vehicle",
    "link_to": "DEM Vehicle",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Document Type",
+   "link_to": "DEM Document Type",
+   "stats_filter": "[]",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Profession",
+   "link_to": "DEM Profession",
    "stats_filter": "[]",
    "type": "DocType"
   }

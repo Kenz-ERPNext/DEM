@@ -1,0 +1,64 @@
+/* The soft background field and the frosted-glass look. Values are CSS variables from cssVars.ts. */
+.dem-shell {
+	position: relative;
+	min-height: 100vh;
+	display: grid;
+	grid-template-columns: 76px minmax(0, 1fr);
+	gap: 18px;
+	padding: 18px;
+	background: var(--dem-field-base);
+	color: var(--dem-text);
+}
+.dem-bg {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+.dem-orb {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(90px);
+	opacity: 0.45;
+	animation: dem-drift 22s ease-in-out infinite alternate;
+}
+.dem-orb.a {
+	width: 46vmax;
+	height: 46vmax;
+	background: var(--dem-orb-a);
+	top: -16vmax;
+	left: -10vmax;
+}
+.dem-orb.b {
+	width: 38vmax;
+	height: 38vmax;
+	background: var(--dem-orb-b);
+	bottom: -14vmax;
+	right: -8vmax;
+	animation-delay: -7s;
+	opacity: 0.4;
+}
+.dem-orb.c {
+	width: 28vmax;
+	height: 28vmax;
+	background: var(--dem-orb-c);
+	top: 38%;
+	left: 48%;
+	animation-delay: -13s;
+	opacity: 0.4;
+}
+@keyframes dem-drift {
+	to {
+		transform: translate3d(5vmax, 3vmax, 0) scale(1.08);
+	}
+}
+
+.dem-glass {
+	background: var(--dem-glass-bg);
+	border: 1px solid var(--dem-glass-border);
+	border-radius: var(--dem-radius-lg);
+	-webkit-backdrop-filter: blur(var(--dem-blur)) saturate(150%);
+	backdrop-filter: blur(var(--dem-blur)) saturate(150%);
+	box-shadow: var(--dem-glass-shadow);
+}

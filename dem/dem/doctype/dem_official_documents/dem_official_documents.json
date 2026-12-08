@@ -1,64 +1,133 @@
 {
  "actions": [],
  "allow_rename": 1,
- "autoname": "field:document_id",
- "creation": "2026-01-08 12:30:41.547589",
+ "autoname": "format:DOC-{#####}",
+ "creation": "2026-11-25 10:00:00.000000",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
-  "document_id",
-  "column_break_uzem",
-  "cr",
-  "section_break_daff",
+  "dem_entity",
   "dem_company",
-  "column_break_gbbk",
-  "dem_branch"
+  "country",
+  "cb1",
+  "document_type",
+  "document_number",
+  "expiry_date",
+  "is_portal",
+  "calendar_type",
+  "attachment",
+  "sb_status",
+  "days_left",
+  "cb_s",
+  "status"
  ],
  "fields": [
   {
-   "fieldname": "document_id",
-   "fieldtype": "Data",
-   "label": "Document ID",
-   "unique": 1
+   "fieldname": "dem_entity",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Entity",
+   "options": "DEM Entity",
+   "reqd": 1
   },
   {
-   "fieldname": "column_break_uzem",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "cr",
-   "fieldtype": "Data",
-   "label": "CR"
-  },
-  {
-   "fieldname": "section_break_daff",
-   "fieldtype": "Section Break"
-  },
-  {
+   "fetch_from": "dem_entity.dem_company",
    "fieldname": "dem_company",
    "fieldtype": "Link",
+   "in_list_view": 1,
    "label": "Company",
-   "options": "DEM Company"
+   "options": "DEM Company",
+   "read_only": 1
   },
   {
-   "fieldname": "column_break_gbbk",
+   "fetch_from": "dem_entity.country",
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
    "fieldtype": "Column Break"
   },
   {
-   "fieldname": "dem_branch",
+   "fieldname": "document_type",
    "fieldtype": "Link",
-   "label": "Branch",
-   "options": "DEM Branch"
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Document Type",
+   "options": "DEM Document Type",
+   "reqd": 1
+  },
+  {
+   "description": "Stored as text to keep leading zeros",
+   "fieldname": "document_number",
+   "fieldtype": "Data",
+   "label": "Document / Registration Number"
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Expiry Date",
+   "mandatory_depends_on": "eval:!doc.is_portal"
+  },
+  {
+   "fetch_from": "document_type.is_portal",
+   "fieldname": "is_portal",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is Portal",
+   "read_only": 1
+  },
+  {
+   "default": "Gregorian",
+   "fieldname": "calendar_type",
+   "fieldtype": "Select",
+   "label": "Calendar",
+   "options": "Gregorian\nHijri"
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Supporting File"
+  },
+  {
+   "fieldname": "sb_status",
+   "fieldtype": "Section Break",
+   "label": "Status"
+  },
+  {
+   "fieldname": "days_left",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Days Left",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "\nValid\nExpiring Soon\nExpired\nNo Expiry",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-01-09 12:52:07.152898",
+ "modified": "2026-11-25 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "DEM",
  "name": "DEM Official Documents",
- "naming_rule": "By fieldname",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -72,11 +141,56 @@
    "role": "System Manager",
    "share": 1,
    "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Admin"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Accounts Manager"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Accounts User"
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "write": 1,
+   "role": "Task Staff"
   }
  ],
  "row_format": "Dynamic",
  "rows_threshold_for_grid_search": 20,
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1
 }
