@@ -1,10 +1,10 @@
-// Puts the tokens the CSS file needs (motion.css) on :root as CSS variables, so the
+// Puts the tokens the CSS files need (motion.css, the hierarchy levels...) on :root as CSS variables, so the
 // CSS has no values of its own.
 
 import { tokens } from "./tokens";
 
 export function applyCssVars(root: HTMLElement = document.documentElement) {
-	const { motion, color, radius, space, status, glass, field, font } = tokens;
+	const { motion, color, radius, space, status, glass, field, font, level } = tokens;
 	const vars: Record<string, string> = {
 		"--dem-fast": motion.fast,
 		"--dem-med": motion.medium,
@@ -39,5 +39,9 @@ export function applyCssVars(root: HTMLElement = document.documentElement) {
 		"--dem-expired": status.expired.fg,
 		"--dem-none": status.none.fg,
 	};
+	for (const [kind, { fill, bg }] of Object.entries(level)) {
+		vars[`--dem-level-${kind}`] = fill;
+		vars[`--dem-level-${kind}-bg`] = bg;
+	}
 	for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
 }

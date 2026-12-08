@@ -10,3 +10,4 @@ dem.patches.v1_0.add_default_document_types
 dem.patches.v1_0.add_dem_navbar_item
 dem.patches.v1_0.remove_dem_roles
 dem.patches.v1_0.set_no_expiry_status
+dem.patches.v1_0.move_attachment_to_files

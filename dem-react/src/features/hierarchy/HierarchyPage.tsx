@@ -1,68 +1,58 @@
 // Hierarchy: Client > Company > Entity > records, with expired and expiring-soon counts on
-// every collapsed node. A company without a client is listed under "Direct companies".
+// every node. A company without a client is listed under "Direct companies".
+// A toggle shows the tree as an indented list (vertical: starts closed, one level opens per
+// click, one client at a time) or as an org chart on a zoomable canvas (horizontal: all
+// open); the choice is remembered in this browser.
 
-import { BankOutlined, FolderOutlined, UserOutlined } from "@ant-design/icons";
-import { Empty, Skeleton } from "antd";
+import { Empty, Segmented, Skeleton } from "antd";
+import { useState } from "react";
 
 import GlassCard from "@/components/GlassCard";
-import { plural } from "@/lib/format";
 
-import EntityNode from "./EntityNode";
-import TreeNode from "./TreeNode";
-import { companyRecords, countStatuses, useHierarchy, type TreeCompany } from "./useHierarchy";
+import HierarchyCanvas from "./HierarchyCanvas";
+import HierarchyTree from "./HierarchyTree";
+import { useHierarchy } from "./useHierarchy";
 
-function CompanyNode({ company, index }: { company: TreeCompany; index: number }) {
-	const records = companyRecords(company);
-	return (
-		<TreeNode
-			index={index}
-			icon={<BankOutlined />}
-			title={company.name}
-			subtitle={plural(company.entities.length, "entity", "entities")}
-			counts={countStatuses(records)}
-			total={records.length}
-		>
-			{company.entities.map((e, i) => (
-				<EntityNode key={e.name} entity={e} index={i} />
-			))}
-		</TreeNode>
+type Layout = "vertical" | "horizontal";
+const LAYOUT_KEY = "dem.hierarchy.layout";
+
+function useLayout() {
+	const [layout, setLayout] = useState<Layout>(() =>
+		localStorage.getItem(LAYOUT_KEY) === "horizontal" ? "horizontal" : "vertical",
 	);
+	const change = (next: Layout) => {
+		localStorage.setItem(LAYOUT_KEY, next);
+		setLayout(next);
+	};
+	return [layout, change] as const;
 }
 
 export default function HierarchyPage() {
 	const { tree, loading } = useHierarchy();
+	const [layout, setLayout] = useLayout();
 	const empty = tree && !tree.clients.length && !tree.direct_companies.length;
 	return (
-		<GlassCard title="Hierarchy" extra="Client › Company › Entity › records">
+		<GlassCard
+			title="Hierarchy"
+			extra={
+				<Segmented<Layout>
+					value={layout}
+					onChange={setLayout}
+					options={[
+						{ value: "vertical", label: "Vertical" },
+						{ value: "horizontal", label: "Horizontal" },
+					]}
+				/>
+			}
+		>
 			{loading && <Skeleton active />}
 			{empty && <Empty description="Add a client or a company to see it here" />}
-			{tree?.clients.map((client, i) => (
-				<TreeNode
-					key={client.name}
-					index={i}
-					icon={<UserOutlined />}
-					title={client.name}
-					subtitle={plural(client.companies.length, "company", "companies")}
-					defaultOpen
-				>
-					{client.companies.map((c, j) => (
-						<CompanyNode key={c.name} company={c} index={j} />
-					))}
-				</TreeNode>
-			))}
-			{!!tree?.direct_companies.length && (
-				<TreeNode
-					index={tree.clients.length}
-					icon={<FolderOutlined />}
-					title="Direct companies"
-					subtitle="no client"
-					defaultOpen
-				>
-					{tree.direct_companies.map((c, j) => (
-						<CompanyNode key={c.name} company={c} index={j} />
-					))}
-				</TreeNode>
+			{tree && !empty && layout === "horizontal" && (
+				<HierarchyCanvas>
+					<HierarchyTree tree={tree} />
+				</HierarchyCanvas>
 			)}
+			{tree && !empty && layout === "vertical" && <HierarchyTree tree={tree} accordion />}
 		</GlassCard>
 	);
 }

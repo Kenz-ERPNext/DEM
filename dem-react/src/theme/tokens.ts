@@ -44,6 +44,15 @@ export const tokens = {
 		none: { fill: "#C2CCDC", fg: "#64748B", bg: "#EEF2F7" },
 	},
 
+	/** Levels of the hierarchy chart: `fill` for the stripe, icon and lines, `bg` a soft tint.
+	 *  Kept clear of the status colours (green, amber, red), which only mean status. */
+	level: {
+		client: { fill: "#1E3D69", bg: "#E8EEF8" },
+		company: { fill: "#1B9C8B", bg: "#E2F4F1" },
+		entity: { fill: "#6D4FC2", bg: "#F0ECFB" },
+		group: { fill: "#2B7BD6", bg: "#E8F1FC" },
+	},
+
 	/** Frosted-glass cards over the soft background field (see glass.css). */
 	glass: {
 		bg: "rgba(255, 255, 255, 0.74)",

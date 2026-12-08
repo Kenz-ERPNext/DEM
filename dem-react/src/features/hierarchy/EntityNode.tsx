@@ -62,6 +62,7 @@ export default function EntityNode({ entity, index }: { entity: TreeEntity; inde
 	const records = entityRecords(entity);
 	return (
 		<TreeNode
+			kind="entity"
 			index={index}
 			icon={<ApartmentOutlined />}
 			title={entity.entity_name}
@@ -73,6 +74,7 @@ export default function EntityNode({ entity, index }: { entity: TreeEntity; inde
 				entity[key].length ? (
 					<TreeNode
 						key={key}
+						kind="group"
 						index={g}
 						icon={icon}
 						title={label}

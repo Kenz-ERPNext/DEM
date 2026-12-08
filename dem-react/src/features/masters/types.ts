@@ -1,7 +1,16 @@
 // How a DocType page is described. One MasterDef gives a list page, an add/edit drawer and
 // the search; adding a page = adding a definition in defs/ and listing it in masters.ts.
 
-type FieldType = "text" | "email" | "select" | "link" | "date" | "check" | "attach";
+type FieldType =
+	| "text"
+	| "email"
+	| "select"
+	| "link"
+	| "date"
+	| "check"
+	| "attach"
+	/** A Table field of files (rows with one Attach field, `file`). */
+	| "attachments";
 
 export interface FieldDef {
 	name: string;

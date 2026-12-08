@@ -97,7 +97,9 @@ def renew(doctype, name, new_expiry, document_number=None, attachment=None):
 	doc.set(date_field, new_expiry)
 	if document_number and doc.meta.has_field("document_number"):
 		doc.document_number = document_number
-	if attachment and doc.meta.has_field("attachment"):
+	if attachment and doc.meta.has_field("attachments"):
+		doc.append("attachments", {"file": attachment})  # kept with the earlier files
+	elif attachment and doc.meta.has_field("attachment"):
 		doc.attachment = attachment
 	doc.save()
 	for todo in frappe.get_all(
