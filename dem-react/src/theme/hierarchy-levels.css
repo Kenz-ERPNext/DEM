@@ -1,0 +1,117 @@
+/* Levels of the hierarchy chart: each level has its own colour (--k, tint --kb, from the
+   level tokens): client navy, company teal, entity violet, records blue. A card shows its
+   level as a small label, a coloured stripe and a solid icon; the lines leaving a card are
+   in its colour; records carry their group's colour on the left. A pulsing red dot marks a
+   card with something expired inside. */
+
+[data-kind="client"] {
+	--k: var(--dem-level-client);
+	--kb: var(--dem-level-client-bg);
+}
+[data-kind="company"] {
+	--k: var(--dem-level-company);
+	--kb: var(--dem-level-company-bg);
+}
+[data-kind="entity"] {
+	--k: var(--dem-level-entity);
+	--kb: var(--dem-level-entity-bg);
+}
+[data-kind="group"] {
+	--k: var(--dem-level-group);
+	--kb: var(--dem-level-group-bg);
+}
+
+/* Lines out of a card take the card's colour (resolved here, then inherited below). */
+.dem-tree-h .dem-tree-children {
+	--line-color: color-mix(in srgb, var(--k, var(--dem-accent)) 55%, transparent);
+}
+
+/* Cards: tinted at the top, a stripe and border in the level colour, lifted on hover. */
+.dem-tree-h .dem-tree-head,
+.dem-tree-h .dem-tree-row {
+	position: relative;
+	border-radius: 16px;
+	box-shadow: var(--dem-glass-shadow);
+}
+.dem-tree-h .dem-tree-head {
+	padding: 12px 12px 10px;
+	border: 1px solid color-mix(in srgb, var(--k) 22%, var(--dem-border));
+	border-top: 4px solid var(--k);
+	background: linear-gradient(180deg, var(--kb) 0%, var(--dem-glass-strong) 70%);
+}
+.dem-tree-h .dem-tree-head[aria-expanded="true"] {
+	border-color: color-mix(in srgb, var(--k) 60%, transparent);
+	border-top-color: var(--k);
+}
+.dem-tree-h .dem-tree-head:hover {
+	background: linear-gradient(180deg, var(--kb) 0%, var(--dem-glass-strong) 90%);
+	box-shadow:
+		0 0 0 4px color-mix(in srgb, var(--k) 14%, transparent),
+		var(--dem-shadow);
+	transform: translateY(-2px);
+}
+.dem-tree-h .dem-tree-icon {
+	color: var(--dem-on-primary);
+	background: var(--k);
+	box-shadow: 0 4px 10px color-mix(in srgb, var(--k) 35%, transparent);
+}
+.dem-tree-h .dem-tree-head .chev {
+	color: var(--k);
+}
+
+/* The level, as a small label over the name. */
+.dem-tree-h .dem-tree-title::before {
+	display: block;
+	margin-bottom: 1px;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--k);
+}
+.dem-tree-h [data-kind="client"] > .dem-tree-head .dem-tree-title::before {
+	content: "Client";
+}
+.dem-tree-h [data-kind="company"] > .dem-tree-head .dem-tree-title::before {
+	content: "Company";
+}
+.dem-tree-h [data-kind="entity"] > .dem-tree-head .dem-tree-title::before {
+	content: "Entity";
+}
+.dem-tree-h [data-kind="group"] > .dem-tree-head .dem-tree-title::before {
+	content: "Records";
+}
+
+/* A record: white, with its group's colour as a bar on the left. */
+.dem-tree-h .dem-tree-row {
+	border: 1px solid var(--dem-border);
+	border-left: 4px solid var(--k);
+	background: var(--dem-glass-strong);
+}
+
+/* Something inside has expired: a red dot that pulses on the card's corner. */
+.dem-tree-h .dem-tree-head[data-alert]::after {
+	content: "";
+	position: absolute;
+	top: -7px;
+	right: -5px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--dem-expired);
+	box-shadow: 0 0 0 3px var(--dem-glass-strong);
+	animation: dem-alert-pulse 1.8s var(--dem-ease) infinite;
+}
+@keyframes dem-alert-pulse {
+	50% {
+		box-shadow:
+			0 0 0 3px var(--dem-glass-strong),
+			0 0 0 8px color-mix(in srgb, var(--dem-expired) 25%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dem-tree-h .dem-tree-head[data-alert]::after {
+		animation: none;
+	}
+}

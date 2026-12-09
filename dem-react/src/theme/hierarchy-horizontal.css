@@ -1,0 +1,159 @@
+/* Horizontal hierarchy (.dem-tree-h): an org chart. Each level is a row: clients side by
+   side, their companies in the row below, then entities, then record groups. A parent sits
+   centred over its children, joined by connector lines. A group's records stack in a column
+   under it. Same nodes as the vertical view; children still slide open (hierarchy.css). */
+
+.dem-tree-h {
+	--gap: 24px;
+	--drop: 28px;
+	--line: 2px;
+	--line-color: color-mix(in srgb, var(--dem-accent) 45%, var(--dem-border));
+	--curve: 14px;
+	display: flex;
+	align-items: flex-start;
+	gap: calc(var(--gap) * 2);
+	width: max-content;
+}
+.dem-tree-h .dem-tree-node {
+	flex: none; /* never squeezed by its siblings, so nothing gets clipped */
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+/* A node is a small card with a fixed width. */
+.dem-tree-h .dem-tree-head,
+.dem-tree-h .dem-tree-row {
+	flex: none;
+	flex-wrap: wrap;
+	width: 260px;
+	border: 1px solid var(--dem-border);
+	background: var(--dem-glass-strong);
+}
+.dem-tree-h .dem-tree-head[aria-expanded="true"] {
+	border-color: var(--dem-primary);
+}
+.dem-tree-h .dem-tree-row {
+	width: 300px;
+	row-gap: 2px;
+}
+.dem-tree-h .dem-tree-row > span:last-child {
+	flex-basis: 100%; /* the expiry date goes on its own line */
+}
+.dem-tree-h .dem-tree-row:hover {
+	transform: translateY(-2px);
+}
+
+/* In a card the name gets the first line (subtitle under it); badges and count wrap below. */
+.dem-tree-h .dem-tree-head {
+	row-gap: var(--dem-xs);
+}
+.dem-tree-h .dem-tree-title {
+	flex: 1 1 calc(100% - 80px) !important; /* beats the inline flex: 1 */
+}
+.dem-tree-h .dem-tree-sub {
+	display: block;
+	margin-left: 0 !important;
+}
+.dem-tree-h .dem-tree-head > .dem-tree-title + * {
+	margin-left: 66px;
+}
+
+/* Children: a row under the parent. A closed branch takes no width. */
+.dem-tree-h .dem-tree-children:not(.open) {
+	width: 0;
+}
+.dem-tree-h .dem-tree-children > .inner {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+	margin-left: 0;
+	padding: var(--drop) 0 0;
+	border-left: 0;
+}
+.dem-tree-h .dem-tree-children > .inner > * {
+	position: relative;
+	padding: var(--drop) calc(var(--gap) / 2) 0;
+}
+
+/* Connectors: a stem down from the parent, a bar across the children with rounded ends,
+   and a drop into each child. */
+.dem-tree-h .dem-tree-children > .inner::before,
+.dem-tree-h .dem-tree-children > .inner > *::before,
+.dem-tree-h .dem-tree-children > .inner > *::after {
+	content: "";
+	position: absolute;
+	border: 0 solid var(--line-color);
+}
+.dem-tree-h .dem-tree-children > .inner::before {
+	top: 0;
+	left: calc(50% - var(--line) / 2);
+	height: var(--drop);
+	border-left-width: var(--line);
+}
+.dem-tree-h .dem-tree-children > .inner > *::before {
+	top: 0;
+	left: 0;
+	right: 0;
+	border-top-width: var(--line);
+}
+.dem-tree-h .dem-tree-children > .inner > *::after {
+	top: 0;
+	left: calc(50% - var(--line) / 2);
+	height: var(--drop);
+	border-left-width: var(--line);
+}
+/* The ends of the bar curve down into the first and last child. */
+.dem-tree-h .dem-tree-children > .inner > *:first-child::before {
+	left: calc(50% - var(--line) / 2);
+	height: var(--drop);
+	border-left-width: var(--line);
+	border-top-left-radius: var(--curve);
+}
+.dem-tree-h .dem-tree-children > .inner > *:last-child::before {
+	right: calc(50% - var(--line) / 2);
+	height: var(--drop);
+	border-right-width: var(--line);
+	border-top-right-radius: var(--curve);
+}
+.dem-tree-h .dem-tree-children > .inner > *:first-child::after,
+.dem-tree-h .dem-tree-children > .inner > *:last-child::after {
+	display: none;
+}
+.dem-tree-h .dem-tree-children > .inner > *:only-child::before {
+	display: none;
+}
+.dem-tree-h .dem-tree-children > .inner > *:only-child::after {
+	display: block;
+}
+
+/* A group's records: a column under the group card, no bar. */
+.dem-tree-h .dem-tree-children > .inner:has(> .dem-tree-row) {
+	flex-direction: column;
+	align-items: center;
+	gap: var(--dem-xs);
+}
+.dem-tree-h .dem-tree-children > .inner > .dem-tree-row {
+	padding: 6px 8px;
+}
+.dem-tree-h .dem-tree-children > .inner > .dem-tree-row::before,
+.dem-tree-h .dem-tree-children > .inner > .dem-tree-row::after {
+	display: none;
+}
+
+.dem-tree-h .dem-tree-children.open > .inner > .dem-tree-node,
+.dem-tree-h .dem-tree-children.open > .inner > .dem-tree-row {
+	animation-name: dem-tree-in-h;
+}
+@keyframes dem-tree-in-h {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dem-tree-h .dem-tree-children > .inner > * {
+		animation: none !important;
+	}
+}

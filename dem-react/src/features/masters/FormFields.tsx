@@ -9,6 +9,7 @@ import { DATE_FORMAT } from "@/lib/format";
 
 import AttachField from "./AttachField";
 import LinkField from "./LinkField";
+import MultiAttachField, { type FileRow } from "./MultiAttachField";
 import type { FieldDef, FormContext } from "./types";
 
 interface ControlProps {
@@ -59,6 +60,8 @@ function Control({ field, ctx, disabled, id, value, onChange }: ControlProps) {
 			return <Switch id={id} disabled={disabled} checked={!!value} onChange={onChange} />;
 		case "attach":
 			return <AttachField value={value as string | null} onChange={onChange} />;
+		case "attachments":
+			return <MultiAttachField value={value as FileRow[] | null} onChange={onChange} />;
 		default:
 			return (
 				<Input

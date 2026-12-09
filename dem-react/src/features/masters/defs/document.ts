@@ -64,11 +64,12 @@ export const document: MasterDef = {
 			defaultValue: "Gregorian",
 		},
 		{
-			name: "attachment",
-			section: "Attachment",
-			label: "Supporting file",
-			type: "attach",
+			name: "attachments",
+			section: "Files",
+			label: "Supporting files",
+			type: "attachments",
 			wide: true,
+			help: "Add as many as needed: front and back, renewal receipts, letters...",
 		},
 	],
 };

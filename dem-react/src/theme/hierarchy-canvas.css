@@ -1,0 +1,102 @@
+/* The hierarchy canvas: a dotted board (dots move and scale with the view), the org chart
+   on a sheet that is translated and scaled, a zoom toolbar, a hint and the level legend.
+   The cards' level colours are in hierarchy-levels.css. */
+
+.dem-canvas {
+	position: relative;
+	height: max(440px, calc(100vh - 230px));
+	overflow: hidden;
+	border-radius: var(--dem-radius-lg);
+	border: 1px solid var(--dem-border);
+	background-color: var(--dem-glass-bg);
+	background-image: radial-gradient(var(--dem-grid) 1.4px, transparent 1.6px);
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	outline: none;
+}
+.dem-canvas:active {
+	cursor: grabbing;
+}
+.dem-canvas:focus-visible {
+	box-shadow: 0 0 0 2px var(--dem-accent);
+}
+.dem-canvas-sheet {
+	position: absolute;
+	top: 0;
+	left: 0;
+	transform-origin: 0 0;
+}
+
+/* Toolbar (bottom right) and hint (bottom left) float over the board. */
+.dem-canvas-tools,
+.dem-canvas-hint {
+	position: absolute;
+	bottom: 14px;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 4px;
+	border-radius: 999px;
+	border: 1px solid var(--dem-glass-border);
+	background: var(--dem-glass-strong);
+	box-shadow: var(--dem-glass-shadow);
+	backdrop-filter: blur(var(--dem-blur));
+}
+.dem-canvas-tools {
+	right: 14px;
+	cursor: default;
+}
+.dem-canvas-tools .ant-btn {
+	border-radius: 999px;
+}
+.dem-canvas-pct {
+	min-width: 58px;
+	font-variant-numeric: tabular-nums;
+}
+.dem-canvas-legend {
+	position: absolute;
+	top: 14px;
+	left: 14px;
+	display: flex;
+	gap: 6px;
+	padding: 6px;
+	border-radius: 999px;
+	border: 1px solid var(--dem-glass-border);
+	background: var(--dem-glass-strong);
+	box-shadow: var(--dem-glass-shadow);
+	backdrop-filter: blur(var(--dem-blur));
+	pointer-events: none;
+}
+.dem-canvas-legend span {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 3px 10px;
+	border-radius: 999px;
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--k);
+	background: var(--kb);
+}
+.dem-canvas-legend span::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--k);
+}
+.dem-canvas-hint {
+	left: 14px;
+	gap: 8px;
+	padding: 6px 14px;
+	font-size: 12px;
+	color: var(--dem-muted);
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.dem-canvas-sheet {
+		transition: none !important;
+	}
+}

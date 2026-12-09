@@ -15,6 +15,8 @@
   "expiry_date",
   "is_portal",
   "calendar_type",
+  "sb_files",
+  "attachments",
   "attachment",
   "sb_status",
   "days_left",
@@ -90,9 +92,21 @@
    "options": "Gregorian\nHijri"
   },
   {
+   "fieldname": "sb_files",
+   "fieldtype": "Section Break",
+   "label": "Files"
+  },
+  {
+   "fieldname": "attachments",
+   "fieldtype": "Table",
+   "label": "Files",
+   "options": "DEM Document Attachment"
+  },
+  {
    "fieldname": "attachment",
    "fieldtype": "Attach",
-   "label": "Supporting File"
+   "label": "Supporting File (old, moved to Files)",
+   "hidden": 1
   },
   {
    "fieldname": "sb_status",
@@ -123,7 +137,7 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-25 10:00:00.000000",
+ "modified": "2026-12-08 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "DEM",
  "name": "DEM Official Documents",

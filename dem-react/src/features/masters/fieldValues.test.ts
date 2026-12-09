@@ -40,3 +40,26 @@ describe("toPayload", () => {
 		expect(toPayload(FIELDS, { due: undefined }).due).toBeNull();
 	});
 });
+
+describe("file tables", () => {
+	const files: FieldDef[] = [{ name: "attachments", label: "Files", type: "attachments" }];
+
+	it("start empty and load the saved rows", () => {
+		expect(toFormValues(files).attachments).toEqual([]);
+		const rows = [{ name: "r1", file: "/private/files/a.pdf", idx: 1 }];
+		expect(toFormValues(files, { attachments: rows }).attachments).toEqual(rows);
+	});
+
+	it("send saved rows with their name and new rows without", () => {
+		const p = toPayload(files, {
+			attachments: [
+				{ name: "r1", file: "/private/files/a.pdf" },
+				{ file: "/private/files/b.png" },
+			],
+		});
+		expect(p.attachments).toEqual([
+			{ name: "r1", file: "/private/files/a.pdf" },
+			{ file: "/private/files/b.png" },
+		]);
+	});
+});
