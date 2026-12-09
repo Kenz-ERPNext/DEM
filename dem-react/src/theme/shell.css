@@ -13,6 +13,17 @@
 	margin: 0 auto;
 }
 .dem-topbar {
+	/* a floating glass bar that stays at the top while the page scrolls */
+	position: sticky;
+	top: 18px;
+	z-index: 20;
+	padding: 12px 20px;
+	border-radius: var(--dem-radius-lg);
+	background: var(--dem-glass-strong);
+	border: 1px solid var(--dem-glass-border);
+	box-shadow: var(--dem-glass-shadow);
+	backdrop-filter: blur(var(--dem-blur));
+	-webkit-backdrop-filter: blur(var(--dem-blur));
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -100,6 +111,10 @@
 	.dem-shell {
 		grid-template-columns: minmax(0, 1fr);
 		padding: 12px 12px 92px;
+	}
+	.dem-topbar {
+		top: 6px;
+		padding: 10px 14px;
 	}
 	.dem-topbar .search {
 		max-width: none;
