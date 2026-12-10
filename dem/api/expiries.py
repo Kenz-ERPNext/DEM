@@ -94,6 +94,7 @@ def renew(doctype, name, new_expiry, document_number=None, attachment=None):
 	date_field = TRACKED[doctype]
 	if getdate(new_expiry) <= getdate(doc.get(date_field)):
 		frappe.throw(_("New expiry must be later than the current expiry ({0})").format(doc.get(date_field)))
+	old_expiry = doc.get(date_field)
 	doc.set(date_field, new_expiry)
 	if document_number and doc.meta.has_field("document_number"):
 		doc.document_number = document_number
@@ -113,4 +114,17 @@ def renew(doctype, name, new_expiry, document_number=None, attachment=None):
 		pluck="name",
 	):
 		frappe.db.set_value("ToDo", todo, "status", "Closed")
+	_send_renewal_email(doctype, doc.name, date_field, old_expiry)
 	return {"name": doc.name, "expiry": doc.get(date_field), "days_left": doc.days_left, "status": doc.status}
+
+
+def _send_renewal_email(doctype, name, date_field, old_expiry):
+	"""Tell the staff and the client a record was renewed; a mail failure never blocks the renewal."""
+	from dem.email_templates import build_renewal_email
+	from dem.reminders import send_dem_mail
+
+	try:
+		subject, html = build_renewal_email(doctype, name, date_field, old_expiry)
+		send_dem_mail(doctype, name, subject, html)
+	except Exception:
+		frappe.log_error(title="DEM renewal email failed")

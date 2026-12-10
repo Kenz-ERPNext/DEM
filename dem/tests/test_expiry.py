@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import add_days, today
@@ -99,8 +101,21 @@ class TestDEM(FrappeTestCase):
 		self.assertIn(d.name, [r["name"] for r in rows])
 		with self.assertRaises(frappe.ValidationError):
 			renew("DEM Official Documents", d.name, add_days(today(), 1))
-		res = renew("DEM Official Documents", d.name, add_days(today(), 365))
+		with patch("frappe.sendmail") as sendmail:
+			res = renew("DEM Official Documents", d.name, add_days(today(), 365))
 		self.assertEqual(res["status"], "Valid")
+		self.assertIn("renewed until", sendmail.call_args.kwargs["subject"])
+
+	def test_client_gets_its_own_mail(self):
+		from dem.reminders import send_dem_mail
+
+		frappe.db.set_value("DEM Client", self.client.name, "email", "client@example.com")
+		with patch.dict(frappe.conf, {"dem_alerts_to_clients": 1}), patch("frappe.sendmail") as m:
+			send_dem_mail("DEM Official Documents", self._doc().name, "s", "h", ["a@example.com"])
+		self.assertEqual([c.kwargs["recipients"] for c in m.call_args_list], [["a@example.com"], ["client@example.com"]])
+		with patch.dict(frappe.conf, {"dem_alerts_to_clients": 0}), patch("frappe.sendmail") as m:
+			send_dem_mail("DEM Official Documents", self._doc(days=20).name, "s", "h", ["a@example.com"])
+		self.assertEqual(m.call_count, 1)
 		self.assertNotIn(d.name, [r["name"] for r in get_upcoming_expiries(company=self.company.name)])
 
 	def test_entity_delete_blocked(self):

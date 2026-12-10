@@ -108,13 +108,31 @@ def send_reminders(doctype, date_field):
 			from dem.email_templates import build_reminder_email
 
 			subject, html = build_reminder_email(doctype, r.name, date_field)
-			frappe.sendmail(
-				recipients=[frappe.db.get_value("User", u, "email") or u for u in recipients],
-				subject=subject,
-				message=html,
-				reference_doctype=doctype,
-				reference_name=r.name,
-			)
+			send_dem_mail(doctype, r.name, subject, html, recipients)
 		except Exception:
 			frappe.log_error(title="DEM reminder email failed")
 	return sent
+
+
+def get_client_email(doctype, name):
+	"""The email of the record's client (record -> DEM Company -> DEM Client), if any."""
+	# site_config `dem_alerts_to_clients: 0` keeps mail off real clients (a test or copy of a live site)
+	if not frappe.conf.get("dem_alerts_to_clients", 1):
+		return None
+	company = frappe.db.get_value(doctype, name, "dem_company")
+	client = company and frappe.db.get_value("DEM Company", company, "client")
+	return client and frappe.db.get_value("DEM Client", client, "email")
+
+
+def send_dem_mail(doctype, name, subject, html, users=None):
+	"""Mail the staff, then the client on a mail of its own so it never sees staff addresses."""
+	staff = [frappe.db.get_value("User", u, "email") or u for u in users or get_recipients()]
+	client = get_client_email(doctype, name)
+	for to in [staff, [client]] if client and client not in staff else [staff]:
+		frappe.sendmail(
+			recipients=to,
+			subject=subject,
+			message=html,
+			reference_doctype=doctype,
+			reference_name=name,
+		)

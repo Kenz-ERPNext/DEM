@@ -52,7 +52,9 @@ DEM has no roles of its own. A user may use it with any of the roles Oasis staff
 (`dem/roles.py`): **System Manager, Admin, Accounts Manager** (managers: add, edit, delete) or
 **Accounts User, Task Staff** (add and edit). The server sends `has_access` / `can_manage` in the
 boot data and the doctype permissions follow the same lists. Daily expiry alerts go to **Admin**
-and **Accounts Manager** users (site config `dem_alerts_to_staff: 0` keeps them off the staff).
+and **Accounts Manager** users (site config `dem_alerts_to_staff: 0` keeps them off the staff),
+and on a mail of its own to the record's client (DEM Client email; `dem_alerts_to_clients: 0`
+turns that off). The same people get a mail when a record is renewed.
 
 ## Pages
 
